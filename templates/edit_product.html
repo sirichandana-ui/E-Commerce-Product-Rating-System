@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Edit Product</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Product Name:</label>
+        <input type="text" name="product_name"
+               value="{{ product.product_name }}" required>
+
+        <label>Category:</label>
+        <select name="category" required>
+
+            <option value="Electronics"
+                {% if product.category == "Electronics" %}selected{% endif %}>
+                Electronics
+            </option>
+
+            <option value="Accessories"
+                {% if product.category == "Accessories" %}selected{% endif %}>
+                Accessories
+            </option>
+
+            <option value="Clothing"
+                {% if product.category == "Clothing" %}selected{% endif %}>
+                Clothing
+            </option>
+
+            <option value="Home Appliances"
+                {% if product.category == "Home Appliances" %}selected{% endif %}>
+                Home Appliances
+            </option>
+
+            <option value="Books"
+                {% if product.category == "Books" %}selected{% endif %}>
+                Books
+            </option>
+
+        </select>
+
+        <label>Price:</label>
+        <input type="number" name="price"
+               value="{{ product.price }}" step="0.01" min="0.01" required>
+
+        <!-- Current Product Image -->
+        <label>Current Product Image:</label>
+
+        {% if product.image_filename %}
+            <img
+                src="{{ url_for('static', filename='uploads/' ~ product.image_filename) }}"
+                alt="{{ product.product_name }}"
+                style="width:150px; height:150px; object-fit:contain;"
+            >
+        {% else %}
+            <p>No image uploaded.</p>
+        {% endif %}
+
+        <!-- New Image -->
+        <label>Change Product Image:</label>
+
+        <input
+            type="file"
+            name="image"
+            accept=".jpg,.jpeg,.png,.webp"
+        >
+
+        <p>Leave this field empty to keep the current image.</p>
+
+        <button type="submit">Update Product</button>
+
+    </form>
+
+    <br>
+
+    <a href="/admin-dashboard">Back to Dashboard</a>
+
+</div>
+
+{% endblock %}

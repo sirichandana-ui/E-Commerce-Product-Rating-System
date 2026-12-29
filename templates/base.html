@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}E-Commerce Rating System{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>E-Commerce Product Rating</h2>
+
+        <nav>
+            <nav>
+    <a href="/">Home</a>
+    <a href="/products">Products</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+    <a href="/admin-login">Admin</a>
+</nav>
+        </nav>
+
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p class="flash-message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        <p>© 2026 E-Commerce Product Rating System</p>
+    </footer>
+
+</body>
+</html>

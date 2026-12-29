@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Admin Dashboard Heading -->
+<div class="section-heading">
+    <div>
+        <p class="eyebrow">ADMIN CONTROL PANEL</p>
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, {{ name }}!</p>
+        <p>Manage products, customers, reviews and ratings.</p>
+    </div>
+</div>
+
+<!-- Dashboard Statistics -->
+<div class="stats">
+
+    <div class="stat-card">
+        <h2>{{ total_products }}</h2>
+        <p>Total Products</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ total_customers }}</h2>
+        <p>Total Customers</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ total_reviews }}</h2>
+        <p>Total Reviews</p>
+    </div>
+
+</div>
+
+<!-- Manage Products -->
+<div class="manage-products-heading">
+    <h2>Manage Products</h2>
+    <a href="/add-product" class="button">+ Add Product</a>
+</div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Product Image</th>
+        <th>Product Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+
+    {% for product in products %}
+    <tr>
+        <td>{{ product.product_id }}</td>
+
+        <!-- Product Image -->
+        <td>
+            {% if product.image_filename %}
+                <img
+                    src="{{ url_for('static', filename='uploads/' ~ product.image_filename) }}"
+                    alt="{{ product.product_name }}"
+                    style="width:80px; height:80px; object-fit:cover; border-radius:8px;"
+                >
+            {% else %}
+                No Image
+            {% endif %}
+        </td>
+
+        <td>{{ product.product_name }}</td>
+        <td>{{ product.category }}</td>
+        <td>₹{{ product.price }}</td>
+
+        <td>
+            <a href="/edit-product/{{ product.product_id }}"
+               class="button">Edit</a>
+
+            <form method="POST"
+                  action="/delete-product/{{ product.product_id }}"
+                  onsubmit="return confirm('Are you sure you want to delete this product?');"
+                  style="display:inline;">
+
+                <button type="submit">Delete</button>
+
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<!-- Manage Customers -->
+<div class="dashboard-section">
+    <h2>Manage Customers</h2>
+    <a href="/manage-customers" class="button">
+        View Customers
+    </a>
+</div>
+
+<!-- Reports -->
+<div class="dashboard-section">
+    <h2>Reports & Analytics</h2>
+    <a href="/reports" class="button">
+        View Reports
+    </a>
+</div>
+
+<!-- Manage Reviews -->
+<div class="dashboard-section">
+    <h2>Manage Reviews</h2>
+    <a href="/manage-reviews" class="button">
+        View Customer Reviews
+    </a>
+</div>
+
+<!-- Logout -->
+<div class="dashboard-section">
+    <a href="/admin-logout" class="button">Logout</a>
+</div>
+
+{% endblock %}

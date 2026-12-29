@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Customers{% endblock %}
+
+{% block content %}
+
+<div class="section-heading">
+    <div>
+        <p class="eyebrow">ADMIN CONTROL PANEL</p>
+        <h1>Manage Customers</h1>
+        <p>View all registered customers.</p>
+    </div>
+</div>
+
+<table>
+    <tr>
+        <th>Customer ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Action</th>
+    </tr>
+
+    {% for customer in customers %}
+    <td>
+    <form method="POST"
+          action="{{ url_for('delete_customer', customer_id=customer.customer_id) }}"
+          onsubmit="return confirm('Are you sure you want to delete this customer?');">
+
+        <button type="submit" class="button">
+            Delete
+        </button>
+
+    </form>
+</td>
+    <tr>
+        <td>{{ customer.customer_id }}</td>
+        <td>{{ customer.name }}</td>
+        <td>{{ customer.email }}</td>
+        <td>{{ customer.phone }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/admin-dashboard" class="button">
+    Back to Dashboard
+</a>
+
+{% endblock %}

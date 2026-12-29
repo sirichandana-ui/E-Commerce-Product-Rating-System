@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="section-heading">
+    <h1>Welcome, {{ name }}!</h1>
+    <p>You are successfully logged in.</p>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>Customer Dashboard</h3>
+        <p>Browse products and submit reviews.</p>
+        <a href="/products">View Products</a>
+    </div>
+</div>
+
+<a href="/logout">Logout</a>
+
+{% endblock %}

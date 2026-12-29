@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Add New Product</h2>
+
+    <form method="POST" action="/add-product" enctype="multipart/form-data">
+
+        <label>Product Name:</label>
+        <input type="text" name="product_name" required>
+
+        <label>Main Category:</label>
+        <input
+            type="text"
+            name="category"
+            list="category-list"
+            placeholder="Select or enter a new category"
+            required
+        >
+
+        <datalist id="category-list">
+            <option value="Electronics">
+            <option value="Accessories">
+            <option value="Clothing">
+            <option value="Home Appliances">
+            <option value="Books">
+        </datalist>
+
+        <label>Subcategory:</label>
+        <input
+            type="text"
+            name="subcategory"
+            placeholder="Enter or select a subcategory"
+            required
+        >
+
+        <label>Price:</label>
+        <input type="number" name="price" step="0.01" min="0.01" required>
+
+        <label>Product Image:</label>
+        <input
+            type="file"
+            name="image"
+            accept=".jpg,.jpeg,.png,.webp"
+            required
+        >
+
+        <button type="submit">Add Product</button>
+
+    </form>
+
+    <br>
+
+    <a href="/admin-dashboard">Back to Dashboard</a>
+
+</div>
+
+{% endblock %}
